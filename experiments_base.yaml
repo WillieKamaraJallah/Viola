@@ -1,0 +1,29 @@
+# Experiment configuration
+experiment:
+  name: "baseline_rf"
+  description: "Baseline random forest model with default parameters"
+  tags:
+    - "baseline"
+    - "random_forest"
+
+  dataset:
+    version: "1.0"
+    split: "random"
+    test_size: 0.2
+    validation_size: 0.1
+    random_seed: 42
+
+  metrics:
+    primary: "roc_auc"
+    secondary:
+      - "accuracy"
+      - "precision"
+      - "recall"
+      - "f1"
+    threshold: 0.5
+
+  tracking:
+    mlflow_tracking_uri: "http://localhost:5000"
+    experiment_name: "my_ml_project"
+    log_artifacts: True
+    artifact_location: "mlruns/"

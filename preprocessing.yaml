@@ -1,0 +1,28 @@
+# Data preprocessing configuration
+missing_values:
+  numerical_strategy: "median"
+  categorical_strategy: "most_frequent"
+  constant_fill: "missing"
+
+feature_scaling:
+  numerical:
+    method: "standard" # options: standard, minmax, robust
+    with_mean: True
+    with_std: True
+  categorical:
+    method: "onehot" # options: onehot, ordinal, target
+
+feature_engineering:
+  new_features:
+    - name: "ratio_feature"
+      operation: "divide"
+      columns: ["house", "cat", "Add", "Add", "Add"]
+    - name: "interaction_feature"
+      operation: "multiply"
+      columns: ["house", "cat", "Add", "Add", "Add"]
+
+outliers:
+  detection_method: "iqr" # options: iqr, zscore
+  iqr_multiplier: 1.5
+  zscore_threshold: 3
+  treatment: "clip" # options: clip, remove, impute

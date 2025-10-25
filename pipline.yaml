@@ -1,0 +1,41 @@
+paths:
+  raw_data: "data/raw.csv"
+  processed_data: "data/processed.csv" #Add file path here
+  reports_dir: "reports"
+  figures_dir: "reports/figures"
+  models_dir: "models"
+
+data:
+  required_columns: ["house", "cat", "Add", "Add", "Add"] #Add the classes of the experiment here
+  target_column: "target"
+  derive_target_from_emotions: true
+  test_size: 0.2
+  random_state: 42
+
+model:
+  type: "random_forest"
+  params:
+    n_estimators: 300
+    max_depth: 20
+
+training:
+  tune: true
+  cv: 3
+
+visualization:
+  enabled: true
+  output_dir: "reports/figures"
+  create_plots:
+    confusion_matrix: true
+    roc_curve: true
+    precision_recall_curve: true
+    feature_importance: true
+    learning_curve: true
+    metrics_summary: true
+    classification_report: true
+    prediction_distribution: true
+    error_analysis: true
+  plot_settings:
+    figure_size: [12, 8]
+    dpi: 300
+    style: "seaborn-v0_8"

@@ -1,0 +1,31 @@
+
+{
+    "data_params": {
+    "target_col": "target",
+    "features": {
+        "numeric": ["house", "cat", "Add","Add","Add"],
+        "categorical": ["house", "cat", "Add","Add","Add"]
+    },
+    "test_size": 0.2,
+    "random_state": 42
+    },
+    "model_params": {
+    "random_forest": {
+        "n_estimators": 200,
+        "max_depth": 10,
+        "min_samples_split": 5,
+        "random_state": 42
+    },
+    "logistic_regression": {
+        "C": 0.1,
+        "penalty": "l2",
+        "solver": "liblinear",
+        "random_state": 42
+    }
+    },
+    "preprocessing_params": {
+    "imputer_strategy": "median",
+    "scaler": "standard",
+    "encode_categorical": true
+    }
+}

@@ -1,0 +1,69 @@
+# Base configuration with default settings
+project:
+  name: "#" #Add Your name here
+  version: "#" # Add the project version if you want
+  description: "#"
+  authors:
+    -
+
+paths:
+  raw_data: "data/raw/data.csv" #Add the data path here
+  processed_data: "data/processed/cleaned_data.csv" #Add the data path here
+  models_dir: "models/"
+  reports_dir: "reports/"
+  figures_dir: "reports/figures/"
+
+data:
+  numerical_features: #In here, Add the features you want to extract or elements you want to detect from the image
+    - "angry" #Example
+
+  categorical_features:
+    - "actual_cat_column1"
+  target_column: "target"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/project.log"
+
+  data:
+  raw_data_path: "data/raw/data.csv" #Add the data path here
+  processed_data_path: "data/processed/cleaned_data.csv" #Add the data path here
+  target_column: "target"
+  test_size: 0.2
+  random_state: 42
+  categorical_features: #In here, Add the features you want to extract or elements you want to detect from the image
+    - "angry" #Example
+
+  numerical_features: #In here, Add the features you want to extract or elements you want to detect from the image
+    - "angry" #Example
+
+model:
+  model_type: "random_forest"
+  params:
+    n_estimators: 100
+    max_depth: 5
+  save_path: "models/model.pkl"
+
+preprocessing:
+  numerical_imputer: "median"
+  categorical_imputer: "most_frequent"
+  scaler: "standard"
+
+visualization:
+  enabled: true
+  output_dir: "reports/figures"
+  create_plots:
+    confusion_matrix: true
+    roc_curve: true
+    precision_recall_curve: true
+    feature_importance: true
+    learning_curve: true
+    metrics_summary: true
+    classification_report: true
+    prediction_distribution: true
+    error_analysis: true
+  plot_settings:
+    figure_size: [12, 8]
+    dpi: 300
+    style: "seaborn-v0_8"
